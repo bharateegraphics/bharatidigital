@@ -1,6 +1,6 @@
 /* ==========================================================================
    BHARATEE GROUP — Website Configuration (Updated via Admin Panel)
-   Last updated: 30/12/2026, 11:07:01 am IST
+   Last updated: 30/12/2026, 11:35:00 am IST
    ========================================================================== */
 
 window.BHARATEE_DATA = {
@@ -167,54 +167,70 @@ window.BHARATEE_DATA = {
       {
         "id": "4x6",
         "label": "4×6\"",
-        "basePrice": 180,
+        "basePrice": 150,
         "ratio": "3 / 4",
         "usage": "Desk / Gift"
       },
       {
         "id": "6x8",
         "label": "6×8\"",
-        "basePrice": 280,
+        "basePrice": 250,
         "ratio": "3 / 4",
         "usage": "Tabletop"
       },
       {
         "id": "8x12",
         "label": "8×12\" (A4)",
-        "basePrice": 420,
+        "basePrice": 300,
         "ratio": "2 / 3",
         "usage": "Most Popular"
       },
       {
         "id": "12x18",
         "label": "12×18\"",
-        "basePrice": 780,
+        "basePrice": 600,
         "ratio": "2 / 3",
         "usage": "Wall Portrait"
       },
       {
         "id": "16x24",
         "label": "16×24\"",
-        "basePrice": 1290,
+        "basePrice": 1400,
         "ratio": "2 / 3",
         "usage": "Statement Wedding"
+      },
+      {
+        "id": "20-24",
+        "label": "20×24\"",
+        "basePrice": 1600,
+        "ratio": "2 / 3",
+        "usage": "Wall Portrait"
+      },
+      {
+        "id": "20-30",
+        "label": "20×30\"",
+        "basePrice": 2200,
+        "ratio": "2 / 3",
+        "usage": "Wall Portrait"
+      },
+      {
+        "id": "24-36",
+        "label": "24×36\"",
+        "basePrice": 2500,
+        "ratio": "2 / 3",
+        "usage": "Wall Portrait"
       }
     ],
     "finishes": [
       {
         "id": "matte-lam",
         "name": "Matte Lamination (No Glare)",
-        "addon": 0
-      },
-      {
-        "id": "glass",
-        "name": "Clear Photo Glass",
-        "addon": 60
+        "addon": 100
       },
       {
         "id": "gloss-acrylic",
         "name": "HD Glossy Sparkle Mount",
-        "addon": 140
+        "addon": 0
       }
     ]
   },
@@ -296,15 +312,14 @@ window.BHARATEE_DATA = {
         "price": "₹48,999",
         "priceNote": "Customizable starting estimate",
         "featured": true,
-        "badge": "Most Popular",
         "features": [
           "Full Coverage: Haldi, Mehendi, Baraat, Wedding & Reception",
           "Candid + Traditional Photo Team & 4K Cinematic Videography",
           "Drone Aerial Shots (venue permitting)",
           "Cinematic Teaser + Highlight Film + Full Traditional Video",
-          "1 Luxury Flush-Mount Album (40 Sheets) + 2 Gift Mini Albums",
-          "Complimentary 16×24 Wedding Photo Frame from Bharatee Digital"
-        ]
+          "1 Luxury Flush-Mount Album (40 Sheets) + Complimentary 12x18 Wedding Photo Frame from Bharatee Digital"
+        ],
+        "badge": "Most Popular"
       },
       {
         "name": "Grand Royal Film",
