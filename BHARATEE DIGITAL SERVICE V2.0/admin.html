@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel — Bharatee Digital Service &amp; Bharatee Graphix</title>
+  <link rel="icon" type="image/png" href="assets/logos/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Optional Local Lock Screen (default unlock code shown in help note) -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-brand">
+        <img src="assets/logos/bharatee-b-mark.png" alt="Bharatee Emblem" class="lock-logo">
+        <div>
+          <h1>Bharatee Admin Panel</h1>
+          <p>Manage prices, frames, packages &amp; portfolio</p>
+        </div>
+      </div>
+      <form id="lockForm" autocomplete="off">
+        <label for="adminPinInput" class="field-label">Admin Access PIN</label>
+        <input type="password" id="adminPinInput" class="input" placeholder="Enter your admin PIN" required>
+        <p class="lock-error" id="lockError" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="unlockBtn">Open Admin Panel</button>
+      </form>
+      <div class="lock-note">
+        <strong>First time here?</strong> Default PIN is <code>bharatee2026</code>. You can change it inside <strong>Publish &amp; Security</strong>.<br>
+        <span>Note: This lock keeps casual visitors out on this device. Real publishing security comes from your private GitHub token, which stays only in your own browser.</span>
+      </div>
+      <a href="index.html" class="lock-back">← Back to Main Website</a>
+    </div>
+  </div>
+
+  <!-- Admin Application Shell -->
+  <div class="admin-app" id="adminApp" hidden>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/logos/bharatee-b-mark.png" alt="Bharatee Emblem" class="sidebar-logo">
+        <div>
+          <div class="sidebar-title">BHARATEE</div>
+          <div class="sidebar-sub">Owner Admin Panel</div>
+        </div>
+        <button type="button" class="sidebar-close" id="sidebarCloseBtn" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin sections">
+        <button type="button" class="nav-item is-active" data-tab="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Overview
+        </button>
+        <button type="button" class="nav-item" data-tab="business">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Business Info
+        </button>
+        <button type="button" class="nav-item" data-tab="services">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Digital Services
+        </button>
+        <button type="button" class="nav-item" data-tab="frames">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Photo Frames
+        </button>
+        <button type="button" class="nav-item" data-tab="portfolio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Portfolio Gallery
+        </button>
+        <button type="button" class="nav-item" data-tab="packages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Shoot Packages
+        </button>
+        <button type="button" class="nav-item" data-tab="publish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Publish &amp; Security
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-link" target="_blank" rel="noopener">↗ View Live Site</a>
+        <button type="button" class="sidebar-link" id="lockAgainBtn">Lock Panel</button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <!-- Top Action Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" id="sidebarOpenBtn" aria-label="Open menu">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h2 class="topbar-title" id="topbarTitle">Dashboard Overview</h2>
+            <div class="unsaved-pill" id="unsavedStatus">All changes saved in draft</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="previewSiteBtn">Preview Site</button>
+          <button type="button" class="btn btn-outline btn-sm" id="downloadDataBtn">Download data.js</button>
+          <button type="button" class="btn btn-saffron btn-sm" id="quickPublishBtn">Publish to GitHub</button>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- 1. Overview -->
+        <section class="panel is-active" id="tab-overview">
+          <div class="welcome-banner">
+            <div>
+              <h3>Welcome back, <span id="welcomeOwner">Nilamani Pujhari</span></h3>
+              <p>Update digital service prices, custom frame styles &amp; sizes, monthly portfolio photos, and wedding/event shoot packages—all in one place without touching code.</p>
+            </div>
+            <div class="welcome-actions">
+              <button type="button" class="btn btn-amber" data-jump="portfolio">+ Add Monthly Photo</button>
+              <button type="button" class="btn btn-outline-light" data-jump="publish">GitHub Publish Setup</button>
+            </div>
+          </div>
+
+          <div class="stats-row" id="overviewStats"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>How Publishing Works on GitHub Pages</h3>
+                <p class="muted">Choose whichever method you prefer when you finish editing:</p>
+              </div>
+            </div>
+            <div class="method-grid">
+              <div class="method-box">
+                <div class="method-num">1</div>
+                <h4>One-Click GitHub Publish (Automatic)</h4>
+                <p>Save your GitHub repo details and personal access token once inside <strong>Publish &amp; Security</strong>. Whenever you upload new monthly photos or change prices, clicking <strong>Publish to GitHub</strong> pushes both the compressed images and updated <code>data.js</code> straight to your live site.</p>
+              </div>
+              <div class="method-box">
+                <div class="method-num">2</div>
+                <h4>Manual Download &amp; Upload (No Token)</h4>
+                <p>Click <strong>Download data.js</strong> (and download any resized new images inside Portfolio Gallery), then drag them into your GitHub repository on github.com. Your site updates automatically in 1–2 minutes.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Quick Shortcuts</h3>
+            </div>
+            <div class="quick-grid">
+              <button type="button" class="quick-tile" data-jump="services"><strong>Edit Service Prices</strong><span>Cyber cafe, PAN, OSSC, Xerox &amp; print rates</span></button>
+              <button type="button" class="quick-tile" data-jump="frames"><strong>Frame Sizes &amp; Designs</strong><span>Teak, gold, black, acrylic &amp; finishes</span></button>
+              <button type="button" class="quick-tile" data-jump="portfolio"><strong>Monthly Portfolio Update</strong><span>Upload, auto-compress &amp; reorder photos</span></button>
+              <button type="button" class="quick-tile" data-jump="packages"><strong>Update Shoot Packages</strong><span>Wedding, pre-wedding, maternity &amp; birthday</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Business Info -->
+        <section class="panel" id="tab-business">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Shop Identity &amp; Contact Details</h3>
+                <p class="muted">Used across WhatsApp links, live Open/Closed status, booking form, and downloadable <code>data.js</code>.</p>
+              </div>
+            </div>
+            <form id="businessForm" class="form-grid">
+              <div class="field">
+                <label class="field-label" for="bizGroupName">Group / Brand Header</label>
+                <input type="text" id="bizGroupName" class="input" required>
+              </div>
+              <div class="field">
+                <label class="field-label" for="bizOwnerName">Owner Name</label>
+                <input type="text" id="bizOwnerName" class="input" required>
+              </div>
+              <div class="field">
+                <label class="field-label" for="bizPhoneDisplay">Display Mobile Number (10 digits)</label>
+                <input type="text" id="bizPhoneDisplay" class="input" required>
+              </div>
+              <div class="field">
+                <label class="field-label" for="bizWhatsapp">WhatsApp Number (with 91 country code)</label>
+                <input type="text" id="bizWhatsapp" class="input" required>
+              </div>
+              <div class="field">
+                <label class="field-label" for="bizAddr1">Address Line 1</label>
+                <input type="text" id="bizAddr1" class="input" required>
+              </div>
+              <div class="field">
+                <label class="field-label" for="bizAddr2">Address Line 2</label>
+                <input type="text" id="bizAddr2" class="input" required>
+              </div>
+              <div class="field full">
+                <label class="field-label" for="bizMapsUrl">Google Maps Link</label>
+                <input type="url" id="bizMapsUrl" class="input" required>
+              </div>
+              <div class="field">
+                <label class="field-label" for="bizHoursLabel">Opening Hours Text</label>
+                <input type="text" id="bizHoursLabel" class="input" required>
+              </div>
+              <div class="field two-inline">
+                <div>
+                  <label class="field-label" for="bizOpenHour">Open Hour (24h, e.g. 9)</label>
+                  <input type="number" step="0.5" min="0" max="23.5" id="bizOpenHour" class="input" required>
+                </div>
+                <div>
+                  <label class="field-label" for="bizCloseHour">Close Hour (24h, e.g. 20.5)</label>
+                  <input type="number" step="0.5" min="0" max="24" id="bizCloseHour" class="input" required>
+                </div>
+              </div>
+              <div class="field full form-foot">
+                <button type="submit" class="btn btn-primary">Save Business Details</button>
+              </div>
+            </form>
+          </div>
+          <div class="info-callout">
+            <strong>Reminder:</strong> When you change your phone number or address permanently, also update the static header/footer text inside <code>index.html</code> (press <code>Ctrl+F</code> for the old number), or send the updated <code>data.js</code> values anytime.
+          </div>
+        </section>
+
+        <!-- 3. Digital Services -->
+        <section class="panel" id="tab-services">
+          <div class="section-bar">
+            <div>
+              <h3>Bharatee Digital Service Catalog</h3>
+              <p class="muted">Add new services, update starting prices, or remove old entries.</p>
+            </div>
+            <div class="section-bar-actions">
+              <select id="adminServiceCatFilter" class="input input-sm" aria-label="Filter category">
+                <option value="all">All Categories</option>
+                <option value="jobwork">Online Jobwork</option>
+                <option value="cyber">Cyber &amp; Print</option>
+                <option value="govt">PAN &amp; Govt.</option>
+                <option value="frames">Photos &amp; Frames</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" id="addServiceBtn">+ Add Service</button>
+            </div>
+          </div>
+          <div class="item-list" id="adminServicesList"></div>
+        </section>
+
+        <!-- 4. Custom Photo Frame Builder -->
+        <section class="panel" id="tab-frames">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Frame Materials / Designs</h3>
+                <p class="muted">Multiplier adjusts the base size price (e.g. <code>1.0</code> = normal, <code>1.2</code> = +20%).</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="addFrameStyleBtn">+ Add Design</button>
+            </div>
+            <div class="item-list" id="frameStylesList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Frame Sizes &amp; Base Prices</h3>
+                <p class="muted">Add or adjust standard portrait sizes shown in the live price estimator.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="addFrameSizeBtn">+ Add Size</button>
+            </div>
+            <div class="item-list" id="frameSizesList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Front Finishes / Glass Options</h3>
+                <p class="muted">Extra cost added on top of the selected size &amp; frame material.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="addFrameFinishBtn">+ Add Finish</button>
+            </div>
+            <div class="item-list" id="frameFinishesList"></div>
+          </div>
+        </section>
+
+        <!-- 5. Portfolio Gallery -->
+        <section class="panel" id="tab-portfolio">
+          <div class="section-bar">
+            <div>
+              <h3>Bharatee Graphix Portfolio Gallery</h3>
+              <p class="muted">Upload new monthly photos directly from your phone or computer — images are automatically resized and compressed for fast loading.</p>
+            </div>
+            <div class="section-bar-actions">
+              <select id="adminPortfolioFilter" class="input input-sm" aria-label="Filter gallery category">
+                <option value="all">All Categories</option>
+                <option value="wedding">Weddings</option>
+                <option value="prewedding">Pre-Wedding</option>
+                <option value="maternity">Maternity</option>
+                <option value="birthday">Birthday</option>
+                <option value="cinematography">Cinematography</option>
+              </select>
+              <button type="button" class="btn btn-saffron btn-sm" id="addPortfolioBtn">+ Upload New Photo</button>
+            </div>
+          </div>
+
+          <div class="pending-uploads-bar" id="pendingUploadsBar" hidden>
+            <span id="pendingUploadsText">0 new photos ready to upload to GitHub or download.</span>
+            <div class="pending-uploads-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="downloadPendingPhotosBtn">Download Photo Files</button>
+              <button type="button" class="btn btn-saffron btn-sm" id="publishPendingBtn">Publish Photos + data.js</button>
+            </div>
+          </div>
+
+          <div class="portfolio-admin-grid" id="adminPortfolioGrid"></div>
+        </section>
+
+        <!-- 6. Shoot Packages -->
+        <section class="panel" id="tab-packages">
+          <div class="section-bar">
+            <div>
+              <h3>Photography &amp; Videography Packages</h3>
+              <p class="muted">Switch categories to manage Wedding, Pre-Wedding, and Maternity &amp; Birthday deliverables and pricing.</p>
+            </div>
+            <div class="section-bar-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="addPackageBtn">+ Add Package</button>
+            </div>
+          </div>
+
+          <div class="sub-tabs" role="tablist">
+            <button type="button" class="sub-tab is-active" data-pkg-cat="wedding">Wedding Coverage</button>
+            <button type="button" class="sub-tab" data-pkg-cat="prewedding">Pre-Wedding Shoots</button>
+            <button type="button" class="sub-tab" data-pkg-cat="events">Maternity &amp; Birthday</button>
+          </div>
+
+          <div class="packages-admin-grid" id="adminPackagesGrid"></div>
+        </section>
+
+        <!-- 7. Publish, Backup & Security -->
+        <section class="panel" id="tab-publish">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>One-Click GitHub Pages Publishing</h3>
+                <p class="muted">Your token is stored <strong>only inside this browser</strong> (never saved in <code>data.js</code> or uploaded anywhere).</p>
+              </div>
+            </div>
+            <form id="githubForm" class="form-grid">
+              <div class="field">
+                <label class="field-label" for="ghOwner">GitHub Username</label>
+                <input type="text" id="ghOwner" class="input" placeholder="e.g. nilamanipujhari">
+              </div>
+              <div class="field">
+                <label class="field-label" for="ghRepo">Repository Name</label>
+                <input type="text" id="ghRepo" class="input" placeholder="e.g. bharatee-website">
+              </div>
+              <div class="field">
+                <label class="field-label" for="ghBranch">Branch</label>
+                <input type="text" id="ghBranch" class="input" value="main">
+              </div>
+              <div class="field">
+                <label class="field-label" for="ghToken">GitHub Personal Access Token (Fine-Grained)</label>
+                <input type="password" id="ghToken" class="input" placeholder="github_pat_... (Contents: Read & Write)">
+              </div>
+              <div class="field full form-foot">
+                <button type="submit" class="btn btn-primary">Save GitHub Settings</button>
+                <button type="button" class="btn btn-outline" id="testGithubBtn">Test Connection</button>
+                <button type="button" class="btn btn-saffron" id="publishNowBtn">Publish All Changes Live</button>
+              </div>
+            </form>
+            <div class="publish-log" id="publishLog" hidden></div>
+            <details class="help-accordion">
+              <summary>How to create a safe GitHub token (takes 1 minute)</summary>
+              <ol>
+                <li>Log into GitHub → click your profile picture → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
+                <li>Click <strong>Generate new token</strong> → give it a name like <code>Bharatee Admin</code>.</li>
+                <li>Under <strong>Repository access</strong>, select <strong>Only select repositories</strong> → pick your website repo.</li>
+                <li>Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>.</li>
+                <li>Click <strong>Generate token</strong>, copy it, and paste it above.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Backup, Restore &amp; Reset</h3>
+                <p class="muted">Export your configuration anytime or reload the original published <code>data.js</code>.</p>
+              </div>
+            </div>
+            <div class="backup-actions">
+              <button type="button" class="btn btn-primary" id="exportDataJsBtn">Download data.js</button>
+              <button type="button" class="btn btn-outline" id="exportJsonBtn">Export Backup (.json)</button>
+              <label class="btn btn-outline" for="importJsonInput" style="cursor:pointer;">
+                Import Backup (.json)
+                <input type="file" id="importJsonInput" accept="application/json" hidden>
+              </label>
+              <button type="button" class="btn btn-danger-outline" id="resetDraftBtn">Discard Draft &amp; Reload Live data.js</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Change Local Access PIN</h3>
+                <p class="muted">This PIN locks the admin panel on this device/browser.</p>
+              </div>
+            </div>
+            <form id="pinForm" class="inline-form">
+              <input type="password" id="newPinInput" class="input" placeholder="Enter new PIN (min 4 characters)" minlength="4" required>
+              <button type="submit" class="btn btn-primary">Update PIN</button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Editor Modal -->
+  <div class="modal" id="editorModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Edit Item</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <form id="modalForm">
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" id="modalCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modalSaveBtn">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
